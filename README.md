@@ -2,10 +2,10 @@ Follow these steps,:
 
 ```sh
 # Step 1: Clone the repository using the project's Git URL.
-git clone https://github.com/EDOHWARES/nova-mint-studio
+git clone https://github.com/EDOHWARES/CYBER-PUNKS-2077
 
 # Step 2: Navigate to the project directory.
-cd nova-mint-studio
+cd CYBER-PUNKS-2077
 
 # Step 3: Install the necessary dependencies.
 npm i
