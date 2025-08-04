@@ -2,41 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+/* Futuristic NFT Design System - Dark Galactic Theme
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Dark galactic theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Neon cyber colors */
+    --primary: 193 100% 50%;
+    --primary-foreground: 240 10% 3.9%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 280 100% 70%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 5% 20%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 193 100% 50%;
 
-    --radius: 0.5rem;
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(193 100% 50%), hsl(280 100% 70%));
+    --gradient-cosmic: linear-gradient(135deg, hsl(240 10% 3.9%), hsl(280 100% 10%));
+    --gradient-neon: linear-gradient(90deg, hsl(193 100% 50%), hsl(320 100% 60%));
+    --gradient-galaxy: radial-gradient(ellipse at center, hsl(280 100% 20%), hsl(240 10% 3.9%));
+
+    /* Glows and effects */
+    --glow-primary: 0 0 20px hsl(193 100% 50% / 0.5);
+    --glow-secondary: 0 0 20px hsl(280 100% 70% / 0.5);
+    --glow-accent: 0 0 20px hsl(320 100% 60% / 0.5);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +114,92 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    background: var(--gradient-galaxy);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Futuristic button variants */
+  .btn-cyber {
+    @apply bg-gradient-to-r from-primary to-secondary px-6 py-3 rounded-lg font-bold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-[var(--glow-primary)] border border-primary/20;
+  }
+
+  .btn-neon {
+    @apply bg-transparent border-2 border-primary px-6 py-3 rounded-lg font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--glow-primary)] hover:scale-105;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent to-secondary px-6 py-3 rounded-lg font-bold text-accent-foreground transition-all duration-300 hover:scale-105 hover:shadow-[var(--glow-accent)];
+  }
+
+  /* NFT card effects */
+  .nft-card {
+    @apply bg-card/50 backdrop-blur-sm border border-border rounded-xl p-4 transition-all duration-300 hover:scale-105 hover:shadow-[var(--glow-primary)] hover:border-primary/50;
+  }
+
+  /* Glowing text effects */
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .text-cyber {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-bold;
+  }
+
+  /* Animated gradient backgrounds */
+  .bg-cosmic {
+    background: var(--gradient-cosmic);
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .bg-galaxy {
+    background: var(--gradient-galaxy);
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px currentColor; }
+    50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+  }
+
+  @keyframes slide-in-up {
+    from { 
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-in-up 0.6s ease-out;
   }
 }
